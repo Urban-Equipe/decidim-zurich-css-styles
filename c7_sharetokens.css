@@ -22,3 +22,15 @@ html[data-rails-controller-name="surveys"]:is(
 ) .flash.flex-col[data-announcement]:not([role="alert"]) {
   display: none;
 }
+
+/* Index (…/f/734/): center "Umfrage starten!" inside .flash__message.
+   Keep B1's float: left; width 100% makes text-align take effect. */
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
+  .flash.flex-col[data-announcement]
+  .flash__message,
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
+  .flash.flex-col[data-announcement]
+  .flash__message :is(h1, h2, h3, p, a) {
+  width: 100%;
+  text-align: center;
+}
