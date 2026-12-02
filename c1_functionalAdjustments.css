@@ -199,29 +199,3 @@ label.form__wrapper-checkbox-label:has(input#public_participation)
 .share-modal__list [data-site="facebook"] {
   display: none;
 }
-
-/* Participatory documents: keep the section suggestion panel narrower and
-   translucent so the PDF/text underneath stays readable while commenting. */
-#participationModal {
-  background: hsla(213, 48%, 90%, 0.45);
-  backdrop-filter: blur(2px);
-}
-
-#participationModal.section.active {
-  width: 22rem;
-  max-width: 36vw;
-}
-
-@media (max-width: 900px) {
-  #participationModal.section.active {
-    width: 18rem;
-    max-width: 48vw;
-  }
-}
-
-@media (max-width: 680px) {
-  #participationModal.section.active {
-    width: 85vw;
-    max-width: 85vw;
-  }
-}
