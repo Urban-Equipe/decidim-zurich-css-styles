@@ -2,13 +2,23 @@
  * c7_sharetokens.css
  *
  * Hide unpublished-component warning and grey component announcements
- * on surveys using share tokens. Scoped per Decidim Awesome configuration.
+ * on the survey form page only (…/surveys/:id), not the component index
+ * (…/f/:id/). Scoped per Decidim Awesome to the Surveys component.
  *
  * USAGE: Load after a1_variables.css.
  */
 
-.flash.flex-col.warning,
-.flash.flex-col.editor-content[data-announcement],
-.flash.flex-col[data-announcement]:not([role="alert"]) {
+html[data-rails-controller-name="surveys"]:is(
+  [data-rails-action-name="show"],
+  [data-rails-action-name="edit"]
+) .flash.flex-col.warning,
+html[data-rails-controller-name="surveys"]:is(
+  [data-rails-action-name="show"],
+  [data-rails-action-name="edit"]
+) .flash.flex-col.editor-content[data-announcement],
+html[data-rails-controller-name="surveys"]:is(
+  [data-rails-action-name="show"],
+  [data-rails-action-name="edit"]
+) .flash.flex-col[data-announcement]:not([role="alert"]) {
   display: none;
 }
