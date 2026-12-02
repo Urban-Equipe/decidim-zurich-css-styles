@@ -23,14 +23,35 @@ html[data-rails-controller-name="surveys"]:is(
   display: none;
 }
 
-/* Index (…/f/734/): center "Umfrage starten!" inside .flash__message.
-   Keep B1's float: left; width 100% makes text-align take effect. */
+/* Index (…/f/734/): keep the heading left (B1 float:left) and center it
+   vertically in the grey announcement. Empty <p> wrappers and heading
+   margins otherwise push it off the vertical midpoint. */
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
+  .flash.flex-col[data-announcement] {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+}
+
 html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
   .flash.flex-col[data-announcement]
-  .flash__message,
+  .flash__message {
+  float: left;
+  width: auto;
+  text-align: left;
+}
+
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
+  .flash.flex-col[data-announcement]
+  .flash__message p:empty {
+  display: none;
+}
+
 html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
   .flash.flex-col[data-announcement]
   .flash__message :is(h1, h2, h3, p, a) {
-  width: 100%;
-  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: left;
 }
