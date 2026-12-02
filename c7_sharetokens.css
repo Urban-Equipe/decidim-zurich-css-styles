@@ -1,57 +1,20 @@
 /**
- * c7_sharetokens.css
- *
- * Hide unpublished-component warning and grey component announcements
- * on the survey form page only (…/surveys/:id), not the component index
- * (…/f/:id/). Scoped per Decidim Awesome to the Surveys component.
- *
- * USAGE: Load after a1_variables.css.
+ * c7_sharetokens.css — scoped to the Surveys component in Awesome.
  */
 
-html[data-rails-controller-name="surveys"]:is(
-  [data-rails-action-name="show"],
-  [data-rails-action-name="edit"]
-) .flash.flex-col.warning,
-html[data-rails-controller-name="surveys"]:is(
-  [data-rails-action-name="show"],
-  [data-rails-action-name="edit"]
-) .flash.flex-col.editor-content[data-announcement],
-html[data-rails-controller-name="surveys"]:is(
-  [data-rails-action-name="show"],
-  [data-rails-action-name="edit"]
-) .flash.flex-col[data-announcement]:not([role="alert"]) {
+html[data-rails-controller-name="surveys"]:is([data-rails-action-name="show"], [data-rails-action-name="edit"]) :is(.flash.flex-col.warning, .flash.flex-col[data-announcement]) {
   display: none;
 }
 
-/* Index (…/f/734/): keep the heading left (B1 float:left) and center it
-   vertically in the grey announcement. Empty <p> wrappers and heading
-   margins otherwise push it off the vertical midpoint. */
-html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
-  .flash.flex-col[data-announcement] {
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] {
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
   align-items: center;
 }
 
-html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
-  .flash.flex-col[data-announcement]
-  .flash__message {
-  float: left;
-  width: auto;
-  text-align: left;
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] .flash__message :is(h1, h2, h3, p) {
+  margin: 0;
 }
 
-html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
-  .flash.flex-col[data-announcement]
-  .flash__message p:empty {
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] .flash__message p:empty {
   display: none;
-}
-
-html[data-rails-controller-name="surveys"][data-rails-action-name="index"]
-  .flash.flex-col[data-announcement]
-  .flash__message :is(h1, h2, h3, p, a) {
-  margin-top: 0;
-  margin-bottom: 0;
-  text-align: left;
 }
