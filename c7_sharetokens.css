@@ -7,8 +7,13 @@ html[data-rails-controller-name="surveys"]:is([data-rails-action-name="show"], [
 }
 
 html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] {
+  flex-direction: row;
+}
+
+html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] .flash__message {
   display: flex;
   align-items: center;
+  align-self: stretch;
 }
 
 html[data-rails-controller-name="surveys"][data-rails-action-name="index"] .flash.flex-col[data-announcement] .flash__message :is(h1, h2, h3, p) {
