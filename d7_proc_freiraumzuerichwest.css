@@ -1,0 +1,154 @@
+/**
+ * d7_proc_freiraumzuerichwest.css
+ *
+ * Freiraumkonzept Zürich-West process (https://mitwirken.stadt-zuerich.ch/processes/frk-zhwest).
+ * Featured YouTube embed in the process announcement: give it STZH highlight-section
+ * padding, heading type, and a full-width 16:9 frame instead of the default tiny iframe.
+ *
+ * Relies on a1_variables.css (STZH tokens) and b1_reskin_updated.css (flash defaults).
+ *
+ * USAGE: Load after a1 and b1. Enable only for process frk-zhwest in Decidim Awesome.
+ *
+ * Layout tokens (designsystem.stadt-zuerich.ch tokens/layout + this repo’s scale):
+ *   --stzh-space-medium / xlarge / layout-padding-desktop for horizontal padding
+ *   --stzh-space-xxlarge / xxxlarge / huge for section padding
+ *   --stzh-section-highlight-background-color for the highlight band
+ *   --stzh-ratio-background-color behind the 16:9 embed
+ */
+
+/* --------------------------------------------------------------------------
+   Announcement with video: STZH highlight section, not a cramped flash chip
+   -------------------------------------------------------------------------- */
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  float: none;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding-top: var(--stzh-space-xxlarge);
+  padding-bottom: var(--stzh-space-xxlarge);
+  padding-left: var(--stzh-space-medium);
+  padding-right: var(--stzh-space-medium);
+  background-color: var(--stzh-section-highlight-background-color, var(--stzh-color-secondary10));
+  color: var(--stzh-section-highlight-color, var(--stzh-base-color));
+  border: none;
+  border-radius: 0;
+}
+
+@media (min-width: 640px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) {
+    padding-top: var(--stzh-space-xxxlarge);
+    padding-bottom: var(--stzh-space-xxxlarge);
+    padding-left: var(--stzh-space-xlarge);
+    padding-right: var(--stzh-space-xlarge);
+  }
+}
+
+@media (min-width: 1024px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) {
+    padding-top: var(--stzh-space-huge);
+    padding-bottom: var(--stzh-space-huge);
+    padding-left: var(--stzh-layout-padding-desktop);
+    padding-right: var(--stzh-layout-padding-desktop);
+  }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: none;
+  color: var(--stzh-base-color);
+  font-family: var(--stzh-font-family-medium);
+  font-weight: var(--stzh-font-weight-medium);
+  font-style: var(--stzh-font-style-medium);
+  font-size: var(--stzh-font-curve-p1-default-font-size, var(--stzh-font-milli-font-size));
+  line-height: var(--stzh-font-curve-p1-default-text-line-height, var(--stzh-font-milli-text-line-height));
+  letter-spacing: var(--stzh-font-curve-p1-default-text-letter-spacing);
+}
+
+@media (min-width: 1024px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
+    font-size: var(--stzh-font-curve-p1-medium-font-size, var(--stzh-font-centi-font-size));
+    line-height: var(--stzh-font-curve-p1-medium-text-line-height, var(--stzh-font-centi-text-line-height));
+    letter-spacing: var(--stzh-font-curve-p1-medium-text-letter-spacing);
+  }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p {
+  margin: 0 0 var(--stzh-space-xlarge);
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p:last-child {
+  margin-bottom: 0;
+}
+
+/* Lead line from the announcement <strong> — STZH heading, not flash milli */
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message strong {
+  display: block;
+  margin-bottom: var(--stzh-space-medium);
+  color: var(--stzh-heading-color);
+  font-family: var(--stzh-font-family-heavy);
+  font-weight: var(--stzh-font-weight-heavy);
+  font-style: var(--stzh-font-style-heavy);
+  font-size: var(--stzh-font-deca-font-size);
+  line-height: var(--stzh-font-deca-heading-line-height, 1.2);
+}
+
+@media (min-width: 900px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message strong {
+    font-size: var(--stzh-font-hecto-font-size);
+    line-height: var(--stzh-font-hecto-heading-line-height, 1.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16:9 embed (STZH ratio / figure: full content width, square corners)
+   Process-scoped sheet: applies to any video embed on this process.
+   -------------------------------------------------------------------------- */
+
+.editor-content-videoEmbed {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: var(--stzh-space-xlarge);
+  margin-bottom: 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  background-color: var(--stzh-ratio-background-color, var(--stzh-color-grey20));
+  border-radius: 0;
+}
+
+.editor-content-videoEmbed > div {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-content-videoEmbed iframe {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}

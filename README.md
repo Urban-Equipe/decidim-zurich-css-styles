@@ -144,6 +144,7 @@ Global application of the design system across the platform.
 | `d4_klimainstitutionen.css` | D4 | Climate institutions |
 | `d5_archivierteProzesse.css` | D5 | Archived processes |
 | `d6_friedhofstrategie.css` | D6 | Friedhofstrategie byline and proposal-item map |
+| `d7_proc_freiraumzuerichwest.css` | D7 | Freiraumkonzept Zürich-West (`frk-zhwest`): featured announcement video |
 
 ## Installation in Decidim Awesome
 
