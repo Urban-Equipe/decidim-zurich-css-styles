@@ -17,14 +17,49 @@
  */
 
 /* --------------------------------------------------------------------------
-   Announcement with video: STZH highlight section, not a cramped flash chip
+   Kill space above the title.
+   Decidim .content-block uses padding-top: 4rem from 768px.
+   First D7 paste used padding-top: var(--stzh-space-huge) (80px) on the flash.
+   Editor markup <p><h2> leaves an empty <p> with 24px margin-bottom.
+   !important so this wins after a full overwrite of the Awesome D7 box.
    -------------------------------------------------------------------------- */
 
-#block-announcement-1584,
-.content-block:has(.flash[data-announcement] .editor-content-videoEmbed) {
-  margin-top: 0;
-  padding-top: 0;
+#block-announcement-1584.content-block,
+#block-announcement-1584 {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  gap: 0 !important;
+  border-top: 0 !important;
 }
+
+#block-announcement-1584 .flash,
+#block-announcement-1584 .flash.flex-col,
+#block-announcement-1584 .flash[data-announcement] {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  gap: 0 !important;
+}
+
+#block-announcement-1584 .flash__message,
+#block-announcement-1584 .flash__message > :first-child,
+#block-announcement-1584 .flash__message h2,
+#block-announcement-1584 .flash__message h2 strong {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#block-announcement-1584 .flash__message > p:empty,
+#block-announcement-1584 .flash__message > p:first-of-type {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* --------------------------------------------------------------------------
+   Announcement with video: STZH highlight section, not a cramped flash chip
+   -------------------------------------------------------------------------- */
 
 #block-announcement-1584 .flash[data-announcement],
 .flash[data-announcement]:has(.editor-content-videoEmbed) {
@@ -38,7 +73,7 @@
   max-width: none;
   box-sizing: border-box;
   margin: 0;
-  padding-top: 0;
+  padding-top: 0 !important;
   padding-bottom: var(--stzh-space-xxlarge);
   padding-left: var(--stzh-space-medium);
   padding-right: var(--stzh-space-medium);
@@ -51,7 +86,7 @@
 @media (min-width: 640px) {
   #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: 0;
+    padding-top: 0 !important;
     padding-bottom: var(--stzh-space-xxxlarge);
     padding-left: var(--stzh-space-xlarge);
     padding-right: var(--stzh-space-xlarge);
@@ -61,7 +96,7 @@
 @media (min-width: 1024px) {
   #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: 0;
+    padding-top: 0 !important;
     padding-bottom: var(--stzh-space-huge);
     padding-left: var(--stzh-layout-padding-desktop);
     padding-right: var(--stzh-layout-padding-desktop);
