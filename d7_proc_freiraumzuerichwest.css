@@ -3,7 +3,7 @@
  *
  * Freiraumkonzept Zürich-West process (https://mitwirken.stadt-zuerich.ch/processes/frk-zhwest).
  * Featured YouTube embed in the process announcement: give it STZH highlight-section
- * padding, heading type, and a full-width 16:9 frame instead of the default tiny iframe.
+ * padding, native Überschrift 2 (h2) type, and a full-width 16:9 frame.
  *
  * Relies on a1_variables.css (STZH tokens) and b1_reskin_updated.css (flash defaults).
  *
@@ -11,7 +11,7 @@
  *
  * Layout tokens (designsystem.stadt-zuerich.ch tokens/layout + this repo’s scale):
  *   --stzh-space-medium / xlarge / layout-padding-desktop for horizontal padding
- *   --stzh-space-xxlarge / xxxlarge / huge for section padding
+ *   --stzh-space-large top / --stzh-space-xxlarge–huge bottom for section padding
  *   --stzh-section-highlight-background-color for the highlight band
  *   --stzh-ratio-background-color behind the 16:9 embed
  */
@@ -19,6 +19,11 @@
 /* --------------------------------------------------------------------------
    Announcement with video: STZH highlight section, not a cramped flash chip
    -------------------------------------------------------------------------- */
+
+.content-block:has(.flash[data-announcement] .editor-content-videoEmbed) {
+  margin-top: 0;
+  padding-top: 0;
+}
 
 .flash[data-announcement]:has(.editor-content-videoEmbed) {
   display: flex;
@@ -30,7 +35,7 @@
   max-width: none;
   box-sizing: border-box;
   margin: 0;
-  padding-top: var(--stzh-space-xxlarge);
+  padding-top: var(--stzh-space-large);
   padding-bottom: var(--stzh-space-xxlarge);
   padding-left: var(--stzh-space-medium);
   padding-right: var(--stzh-space-medium);
@@ -42,7 +47,7 @@
 
 @media (min-width: 640px) {
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: var(--stzh-space-xxxlarge);
+    padding-top: var(--stzh-space-large);
     padding-bottom: var(--stzh-space-xxxlarge);
     padding-left: var(--stzh-space-xlarge);
     padding-right: var(--stzh-space-xlarge);
@@ -51,7 +56,7 @@
 
 @media (min-width: 1024px) {
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: var(--stzh-space-huge);
+    padding-top: var(--stzh-space-large);
     padding-bottom: var(--stzh-space-huge);
     padding-left: var(--stzh-layout-padding-desktop);
     padding-right: var(--stzh-layout-padding-desktop);
@@ -94,23 +99,43 @@
   margin-bottom: 0;
 }
 
-/* Lead line from the announcement <strong> — STZH heading, not flash milli */
-.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message strong {
+/* Invalid editor markup <p><h2> leaves an empty first <p> with default margin */
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p:empty {
+  display: none;
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > :first-child {
+  margin-top: 0;
+}
+
+/* Überschrift 2 — match STZH h2 curve; keep it flush with the top of the band */
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
   display: block;
+  margin-top: 0;
   margin-bottom: var(--stzh-space-medium);
   color: var(--stzh-heading-color);
   font-family: var(--stzh-font-family-heavy);
   font-weight: var(--stzh-font-weight-heavy);
   font-style: var(--stzh-font-style-heavy);
-  font-size: var(--stzh-font-deca-font-size);
-  line-height: var(--stzh-font-deca-heading-line-height, 1.2);
+  font-size: var(--stzh-font-curve-h2-default-font-size, var(--stzh-font-hecto-font-size));
+  line-height: var(--stzh-font-curve-h2-default-heading-line-height, var(--stzh-font-hecto-heading-line-height, 1.2));
+  letter-spacing: var(--stzh-font-curve-h2-default-heading-letter-spacing);
 }
 
 @media (min-width: 900px) {
-  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message strong {
-    font-size: var(--stzh-font-hecto-font-size);
-    line-height: var(--stzh-font-hecto-heading-line-height, 1.2);
+  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
+    font-size: var(--stzh-font-curve-h2-medium-font-size, var(--stzh-font-kilo-font-size));
+    line-height: var(--stzh-font-curve-h2-medium-heading-line-height, var(--stzh-font-kilo-heading-line-height, 1.2));
+    letter-spacing: var(--stzh-font-curve-h2-medium-heading-letter-spacing);
   }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 strong {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 
 /* --------------------------------------------------------------------------
