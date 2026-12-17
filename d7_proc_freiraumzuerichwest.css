@@ -1,0 +1,158 @@
+/**
+ * d7_proc_freiraumzuerichwest.css
+ *
+ * Freiraumkonzept Zürich-West (frk-zhwest).
+ * Paste this entire file into the Awesome D7 box (replace, do not append).
+ * Load after A1 and B1. Scope to process frk-zhwest.
+ */
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  float: none;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  gap: 0;
+  padding-top: var(--stzh-space-xlarge);
+  padding-bottom: var(--stzh-space-xlarge);
+  padding-left: var(--stzh-space-medium);
+  padding-right: var(--stzh-space-medium);
+  background-color: var(--stzh-section-highlight-background-color, var(--stzh-color-secondary10));
+  color: var(--stzh-section-highlight-color, var(--stzh-base-color));
+  border: none;
+  border-radius: 0;
+}
+
+@media (min-width: 640px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) {
+    padding-top: var(--stzh-space-xxlarge);
+    padding-bottom: var(--stzh-space-xxlarge);
+    padding-left: var(--stzh-space-xlarge);
+    padding-right: var(--stzh-space-xlarge);
+  }
+}
+
+@media (min-width: 1024px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) {
+    padding-top: var(--stzh-space-xxxlarge);
+    padding-bottom: var(--stzh-space-xxxlarge);
+    padding-left: var(--stzh-layout-padding-desktop);
+    padding-right: var(--stzh-layout-padding-desktop);
+  }
+}
+
+.content-block:has(.editor-content-videoEmbed) {
+  margin-top: 0;
+  padding-top: var(--stzh-space-xxlarge);
+  padding-bottom: var(--stzh-space-xxlarge);
+  gap: 0;
+}
+
+@media (min-width: 768px) {
+  .content-block:has(.editor-content-videoEmbed) {
+    padding-top: var(--stzh-space-xxxlarge);
+    padding-bottom: var(--stzh-space-xxxlarge);
+  }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
+  float: none;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  padding-top: 0;
+  color: var(--stzh-base-color);
+  font-family: var(--stzh-font-family-medium);
+  font-weight: var(--stzh-font-weight-medium);
+  font-style: var(--stzh-font-style-medium);
+  font-size: var(--stzh-font-curve-p1-default-font-size, var(--stzh-font-milli-font-size));
+  line-height: var(--stzh-font-curve-p1-default-text-line-height, var(--stzh-font-milli-text-line-height));
+  letter-spacing: var(--stzh-font-curve-p1-default-text-letter-spacing);
+}
+
+@media (min-width: 1024px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
+    font-size: var(--stzh-font-curve-p1-medium-font-size, var(--stzh-font-centi-font-size));
+    line-height: var(--stzh-font-curve-p1-medium-text-line-height, var(--stzh-font-centi-text-line-height));
+    letter-spacing: var(--stzh-font-curve-p1-medium-text-letter-spacing);
+  }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p {
+  margin: 0 0 var(--stzh-space-large);
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p:empty {
+  display: none;
+  margin: 0;
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
+  display: block;
+  margin-top: 0;
+  margin-bottom: var(--stzh-space-medium);
+  padding-top: 0;
+  color: var(--stzh-heading-color);
+  font-family: var(--stzh-font-family-heavy);
+  font-weight: var(--stzh-font-weight-heavy);
+  font-style: var(--stzh-font-style-heavy);
+  font-size: var(--stzh-font-curve-h2-default-font-size, var(--stzh-font-hecto-font-size));
+  line-height: var(--stzh-font-curve-h2-default-heading-line-height, var(--stzh-font-hecto-heading-line-height, 1.2));
+  letter-spacing: var(--stzh-font-curve-h2-default-heading-letter-spacing);
+}
+
+@media (min-width: 900px) {
+  .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
+    font-size: var(--stzh-font-curve-h2-medium-font-size, var(--stzh-font-kilo-font-size));
+    line-height: var(--stzh-font-curve-h2-medium-heading-line-height, var(--stzh-font-kilo-heading-line-height, 1.2));
+    letter-spacing: var(--stzh-font-curve-h2-medium-heading-letter-spacing);
+  }
+}
+
+.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 strong {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.editor-content-videoEmbed {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: var(--stzh-space-large);
+  margin-bottom: 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  background-color: var(--stzh-ratio-background-color, var(--stzh-color-grey20));
+  border-radius: 0;
+}
+
+.editor-content-videoEmbed > div {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-content-videoEmbed iframe {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
