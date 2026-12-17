@@ -1,30 +1,11 @@
 /**
  * d7_proc_freiraumzuerichwest.css
  *
- * Freiraumkonzept Zürich-West (https://mitwirken.stadt-zuerich.ch/processes/frk-zhwest).
- *
- * One sheet for this process: featured announcement video, Überschrift 2, no gap
- * above the title, full-width 16:9 embed.
- *
- * USAGE: Replace the entire Decidim Awesome D7 box with this file. Load after
- * a1_variables.css and b1_reskin_updated.css. Enable only for process frk-zhwest.
+ * Freiraumkonzept Zürich-West (frk-zhwest).
+ * Paste this entire file into the Awesome D7 box (replace, do not append).
+ * Load after A1 and B1. Scope to process frk-zhwest.
  */
 
-/* --------------------------------------------------------------------------
-   Highlight section + no space above the title
-   -------------------------------------------------------------------------- */
-
-#block-announcement-1584.content-block,
-#block-announcement-1584 {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  gap: 0 !important;
-  border-top: 0 !important;
-}
-
-#block-announcement-1584 .flash,
-#block-announcement-1584 .flash.flex-col,
-#block-announcement-1584 .flash[data-announcement],
 .flash[data-announcement]:has(.editor-content-videoEmbed) {
   display: flex;
   flex-direction: column;
@@ -34,13 +15,12 @@
   width: 100%;
   max-width: none;
   box-sizing: border-box;
-  margin: 0 !important;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  margin: 0;
+  gap: 0;
+  padding-top: 0;
   padding-bottom: var(--stzh-space-xxlarge);
   padding-left: var(--stzh-space-medium);
   padding-right: var(--stzh-space-medium);
-  gap: 0 !important;
   background-color: var(--stzh-section-highlight-background-color, var(--stzh-color-secondary10));
   color: var(--stzh-section-highlight-color, var(--stzh-base-color));
   border: none;
@@ -48,11 +28,8 @@
 }
 
 @media (min-width: 640px) {
-  #block-announcement-1584 .flash,
-  #block-announcement-1584 .flash.flex-col,
-  #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: 0 !important;
+    padding-top: 0;
     padding-bottom: var(--stzh-space-xxxlarge);
     padding-left: var(--stzh-space-xlarge);
     padding-right: var(--stzh-space-xlarge);
@@ -60,25 +37,28 @@
 }
 
 @media (min-width: 1024px) {
-  #block-announcement-1584 .flash,
-  #block-announcement-1584 .flash.flex-col,
-  #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: 0 !important;
+    padding-top: 0;
     padding-bottom: var(--stzh-space-huge);
     padding-left: var(--stzh-layout-padding-desktop);
     padding-right: var(--stzh-layout-padding-desktop);
   }
 }
 
-#block-announcement-1584 .flash__message,
+.content-block:has(.editor-content-videoEmbed) {
+  margin-top: 0;
+  padding-top: 0;
+  gap: 0;
+  border-top: 0;
+}
+
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
   float: none;
   display: block;
   width: 100%;
   max-width: none;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+  margin-top: 0;
+  padding-top: 0;
   color: var(--stzh-base-color);
   font-family: var(--stzh-font-family-medium);
   font-weight: var(--stzh-font-weight-medium);
@@ -89,7 +69,6 @@
 }
 
 @media (min-width: 1024px) {
-  #block-announcement-1584 .flash__message,
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
     font-size: var(--stzh-font-curve-p1-medium-font-size, var(--stzh-font-centi-font-size));
     line-height: var(--stzh-font-curve-p1-medium-text-line-height, var(--stzh-font-centi-text-line-height));
@@ -97,34 +76,20 @@
   }
 }
 
-#block-announcement-1584 .flash__message p,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p {
   margin: 0 0 var(--stzh-space-xlarge);
 }
 
-#block-announcement-1584 .flash__message p:last-child,
-.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p:last-child {
-  margin-bottom: 0;
-}
-
-/* Empty <p> from invalid editor markup <p><h2>… */
-#block-announcement-1584 .flash__message > p:empty,
-#block-announcement-1584 .flash__message > p:first-of-type,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p:empty {
-  display: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
+  display: none;
+  margin: 0;
 }
 
-/* Überschrift 2 */
-#block-announcement-1584 .flash__message h2,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
   display: block;
-  margin-top: 0 !important;
+  margin-top: 0;
   margin-bottom: var(--stzh-space-medium);
-  padding-top: 0 !important;
+  padding-top: 0;
   color: var(--stzh-heading-color);
   font-family: var(--stzh-font-family-heavy);
   font-weight: var(--stzh-font-weight-heavy);
@@ -135,7 +100,6 @@
 }
 
 @media (min-width: 900px) {
-  #block-announcement-1584 .flash__message h2,
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
     font-size: var(--stzh-font-curve-h2-medium-font-size, var(--stzh-font-kilo-font-size));
     line-height: var(--stzh-font-curve-h2-medium-heading-line-height, var(--stzh-font-kilo-heading-line-height, 1.2));
@@ -143,20 +107,13 @@
   }
 }
 
-#block-announcement-1584 .flash__message h2 strong,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 strong {
   font-family: inherit;
   font-weight: inherit;
   font-size: inherit;
   line-height: inherit;
   color: inherit;
-  margin-top: 0 !important;
-  padding-top: 0 !important;
 }
-
-/* --------------------------------------------------------------------------
-   16:9 embed
-   -------------------------------------------------------------------------- */
 
 .editor-content-videoEmbed {
   display: block;
