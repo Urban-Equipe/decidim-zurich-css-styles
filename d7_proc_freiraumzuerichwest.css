@@ -11,7 +11,7 @@
  *
  * Layout tokens (designsystem.stadt-zuerich.ch tokens/layout + this repo’s scale):
  *   --stzh-space-medium / xlarge / layout-padding-desktop for horizontal padding
- *   --stzh-space-large top / --stzh-space-xxlarge–huge bottom for section padding
+ *   no top padding on the highlight band (title sits flush); --stzh-space-xxlarge–huge bottom
  *   --stzh-section-highlight-background-color for the highlight band
  *   --stzh-ratio-background-color behind the 16:9 embed
  */
@@ -20,22 +20,25 @@
    Announcement with video: STZH highlight section, not a cramped flash chip
    -------------------------------------------------------------------------- */
 
+#block-announcement-1584,
 .content-block:has(.flash[data-announcement] .editor-content-videoEmbed) {
   margin-top: 0;
   padding-top: 0;
 }
 
+#block-announcement-1584 .flash[data-announcement],
 .flash[data-announcement]:has(.editor-content-videoEmbed) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+  gap: 0;
   float: none;
   width: 100%;
   max-width: none;
   box-sizing: border-box;
   margin: 0;
-  padding-top: var(--stzh-space-large);
+  padding-top: 0;
   padding-bottom: var(--stzh-space-xxlarge);
   padding-left: var(--stzh-space-medium);
   padding-right: var(--stzh-space-medium);
@@ -46,8 +49,9 @@
 }
 
 @media (min-width: 640px) {
+  #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: var(--stzh-space-large);
+    padding-top: 0;
     padding-bottom: var(--stzh-space-xxxlarge);
     padding-left: var(--stzh-space-xlarge);
     padding-right: var(--stzh-space-xlarge);
@@ -55,14 +59,16 @@
 }
 
 @media (min-width: 1024px) {
+  #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
-    padding-top: var(--stzh-space-large);
+    padding-top: 0;
     padding-bottom: var(--stzh-space-huge);
     padding-left: var(--stzh-layout-padding-desktop);
     padding-right: var(--stzh-layout-padding-desktop);
   }
 }
 
+#block-announcement-1584 .flash__message,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
   float: none;
   display: block;
@@ -78,6 +84,7 @@
 }
 
 @media (min-width: 1024px) {
+  #block-announcement-1584 .flash__message,
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
     font-size: var(--stzh-font-curve-p1-medium-font-size, var(--stzh-font-centi-font-size));
     line-height: var(--stzh-font-curve-p1-medium-text-line-height, var(--stzh-font-centi-text-line-height));
@@ -85,30 +92,41 @@
   }
 }
 
+#block-announcement-1584 .flash__message > p,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p {
   display: block;
   width: 100%;
   margin: 0;
 }
 
+#block-announcement-1584 .flash__message p,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p {
   margin: 0 0 var(--stzh-space-xlarge);
 }
 
+#block-announcement-1584 .flash__message p:last-child,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p:last-child {
   margin-bottom: 0;
 }
 
-/* Invalid editor markup <p><h2> leaves an empty first <p> with default margin */
+/* Invalid editor markup <p><h2> leaves an empty first <p> (0 height, 24px margin) */
+#block-announcement-1584 .flash__message > p:empty,
+#block-announcement-1584 .flash__message > p:first-child,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p:empty {
   display: none;
+  margin: 0;
+  padding: 0;
+  height: 0;
+  overflow: hidden;
 }
 
+#block-announcement-1584 .flash__message > :first-child,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > :first-child {
   margin-top: 0;
 }
 
 /* Überschrift 2 — match STZH h2 curve; keep it flush with the top of the band */
+#block-announcement-1584 .flash__message h2,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
   display: block;
   margin-top: 0;
@@ -123,6 +141,7 @@
 }
 
 @media (min-width: 900px) {
+  #block-announcement-1584 .flash__message h2,
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
     font-size: var(--stzh-font-curve-h2-medium-font-size, var(--stzh-font-kilo-font-size));
     line-height: var(--stzh-font-curve-h2-medium-heading-line-height, var(--stzh-font-kilo-heading-line-height, 1.2));
@@ -130,6 +149,7 @@
   }
 }
 
+#block-announcement-1584 .flash__message h2 strong,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 strong {
   font-family: inherit;
   font-weight: inherit;
