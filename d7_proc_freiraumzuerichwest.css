@@ -1,27 +1,17 @@
 /**
  * d7_proc_freiraumzuerichwest.css
  *
- * Freiraumkonzept Zürich-West process (https://mitwirken.stadt-zuerich.ch/processes/frk-zhwest).
- * Featured YouTube embed in the process announcement: give it STZH highlight-section
- * padding, native Überschrift 2 (h2) type, and a full-width 16:9 frame.
+ * Freiraumkonzept Zürich-West (https://mitwirken.stadt-zuerich.ch/processes/frk-zhwest).
  *
- * Relies on a1_variables.css (STZH tokens) and b1_reskin_updated.css (flash defaults).
+ * One sheet for this process: featured announcement video, Überschrift 2, no gap
+ * above the title, full-width 16:9 embed.
  *
- * USAGE: Load after a1 and b1. Enable only for process frk-zhwest in Decidim Awesome.
- *
- * Layout tokens (designsystem.stadt-zuerich.ch tokens/layout + this repo’s scale):
- *   --stzh-space-medium / xlarge / layout-padding-desktop for horizontal padding
- *   no top padding on the highlight band (title sits flush); --stzh-space-xxlarge–huge bottom
- *   --stzh-section-highlight-background-color for the highlight band
- *   --stzh-ratio-background-color behind the 16:9 embed
+ * USAGE: Replace the entire Decidim Awesome D7 box with this file. Load after
+ * a1_variables.css and b1_reskin_updated.css. Enable only for process frk-zhwest.
  */
 
 /* --------------------------------------------------------------------------
-   Kill space above the title.
-   Decidim .content-block uses padding-top: 4rem from 768px.
-   First D7 paste used padding-top: var(--stzh-space-huge) (80px) on the flash.
-   Editor markup <p><h2> leaves an empty <p> with 24px margin-bottom.
-   !important so this wins after a full overwrite of the Awesome D7 box.
+   Highlight section + no space above the title
    -------------------------------------------------------------------------- */
 
 #block-announcement-1584.content-block,
@@ -34,49 +24,23 @@
 
 #block-announcement-1584 .flash,
 #block-announcement-1584 .flash.flex-col,
-#block-announcement-1584 .flash[data-announcement] {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  gap: 0 !important;
-}
-
-#block-announcement-1584 .flash__message,
-#block-announcement-1584 .flash__message > :first-child,
-#block-announcement-1584 .flash__message h2,
-#block-announcement-1584 .flash__message h2 strong {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-#block-announcement-1584 .flash__message > p:empty,
-#block-announcement-1584 .flash__message > p:first-of-type {
-  display: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-}
-
-/* --------------------------------------------------------------------------
-   Announcement with video: STZH highlight section, not a cramped flash chip
-   -------------------------------------------------------------------------- */
-
 #block-announcement-1584 .flash[data-announcement],
 .flash[data-announcement]:has(.editor-content-videoEmbed) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: 0;
   float: none;
   width: 100%;
   max-width: none;
   box-sizing: border-box;
-  margin: 0;
+  margin: 0 !important;
+  margin-top: 0 !important;
   padding-top: 0 !important;
   padding-bottom: var(--stzh-space-xxlarge);
   padding-left: var(--stzh-space-medium);
   padding-right: var(--stzh-space-medium);
+  gap: 0 !important;
   background-color: var(--stzh-section-highlight-background-color, var(--stzh-color-secondary10));
   color: var(--stzh-section-highlight-color, var(--stzh-base-color));
   border: none;
@@ -84,6 +48,8 @@
 }
 
 @media (min-width: 640px) {
+  #block-announcement-1584 .flash,
+  #block-announcement-1584 .flash.flex-col,
   #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
     padding-top: 0 !important;
@@ -94,6 +60,8 @@
 }
 
 @media (min-width: 1024px) {
+  #block-announcement-1584 .flash,
+  #block-announcement-1584 .flash.flex-col,
   #block-announcement-1584 .flash[data-announcement],
   .flash[data-announcement]:has(.editor-content-videoEmbed) {
     padding-top: 0 !important;
@@ -109,6 +77,8 @@
   display: block;
   width: 100%;
   max-width: none;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
   color: var(--stzh-base-color);
   font-family: var(--stzh-font-family-medium);
   font-weight: var(--stzh-font-weight-medium);
@@ -127,13 +97,6 @@
   }
 }
 
-#block-announcement-1584 .flash__message > p,
-.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p {
-  display: block;
-  width: 100%;
-  margin: 0;
-}
-
 #block-announcement-1584 .flash__message p,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message p {
   margin: 0 0 var(--stzh-space-xlarge);
@@ -144,28 +107,24 @@
   margin-bottom: 0;
 }
 
-/* Invalid editor markup <p><h2> leaves an empty first <p> (0 height, 24px margin) */
+/* Empty <p> from invalid editor markup <p><h2>… */
 #block-announcement-1584 .flash__message > p:empty,
-#block-announcement-1584 .flash__message > p:first-child,
+#block-announcement-1584 .flash__message > p:first-of-type,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > p:empty {
-  display: none;
-  margin: 0;
-  padding: 0;
-  height: 0;
-  overflow: hidden;
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
 
-#block-announcement-1584 .flash__message > :first-child,
-.flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message > :first-child {
-  margin-top: 0;
-}
-
-/* Überschrift 2 — match STZH h2 curve; keep it flush with the top of the band */
+/* Überschrift 2 */
 #block-announcement-1584 .flash__message h2,
 .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
   display: block;
-  margin-top: 0;
+  margin-top: 0 !important;
   margin-bottom: var(--stzh-space-medium);
+  padding-top: 0 !important;
   color: var(--stzh-heading-color);
   font-family: var(--stzh-font-family-heavy);
   font-weight: var(--stzh-font-weight-heavy);
@@ -191,11 +150,12 @@
   font-size: inherit;
   line-height: inherit;
   color: inherit;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 /* --------------------------------------------------------------------------
-   16:9 embed (STZH ratio / figure: full content width, square corners)
-   Process-scoped sheet: applies to any video embed on this process.
+   16:9 embed
    -------------------------------------------------------------------------- */
 
 .editor-content-videoEmbed {
