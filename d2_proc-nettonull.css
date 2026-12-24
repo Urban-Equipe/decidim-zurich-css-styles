@@ -86,9 +86,8 @@
   --stzh-button-tertiary-color: var(--stzh-color-secondary80);
   --stzh-button-tertiary-hover-color: var(--stzh-color-secondary80);
   --stzh-button-tertiary-disabled-color: var(--stzh-color-grey70);
-  /* petrol60, not 50: white on petrol50 is only 3.3:1 (WCAG AA needs 4.5:1) */
-  --stzh-link-color: var(--stzh-color-secondary60);
-  --stzh-link-hover-color: var(--stzh-color-primary80);
+  --stzh-link-color: var(--stzh-color-secondary50);
+  --stzh-link-hover-color: var(--stzh-color-primary50);
   --stzh-link-secondary-color: var(--stzh-color-secondary80);
   /* Logobar strip: Diluno petrol60 (#007c78 / c-40), logo on B1 white plate */
   --stzh-header-logobar-background-color: var(--stzh-color-primary60);
@@ -135,7 +134,6 @@ header .main-bar__logo-mobile a {
 }
 
 .button__transparent-secondary {
-  color: var(--stzh-color-secondary80); /* petrol60 on --c-10 is below 4.5:1 */
   background-color: var(--c-10);
 }
 
@@ -237,7 +235,7 @@ span.label[style*="background-color: #FFEBE9"][style*="color: #D1242F"] {
   font-weight: var(--stzh-font-weight-medium);
   font-size: var(--stzh-font-curve-p1-default-font-size, var(--stzh-font-milli-font-size));
   line-height: var(--stzh-font-curve-p1-default-text-line-height, var(--stzh-font-milli-text-line-height));
-  letter-spacing: normal;
+  letter-spacing: var(--stzh-font-curve-p1-default-text-letter-spacing);
   color: var(--stzh-base-color);
 }
 
@@ -390,6 +388,19 @@ html[data-rails-controller-name="projects"] .layout-2col__aside > h1 {
 html[data-rails-controller-name="budgets"] #budgets > h2.decorator,
 html[data-rails-controller-name="budgets"] #dropdown-trigger-order,
 html[data-rails-controller-name="budgets"] #dropdown-menu-order {
+  display: none;
+}
+
+/* Budgets index: hide the Stimme-anpassen copy and the green thank-you flash.
+   Keep "Abstimmung abgeschlossen" and the voted budget card. */
+html[data-rails-controller-name="budgets"] section.layout-main__section.layout-main__heading:has(#voted-budgets) > :not(#voted-budgets):not(h2.decorator) {
+  display: none;
+}
+
+/* Budgets index: hide the standalone “Voraussetzungen … Abstimmen” CTA
+   (<p><strong>…</strong></p>). Same wording stays if it is inline in body copy. */
+html[data-rails-controller-name="budgets"] section.layout-main__section:not(.layout-main__heading) .editor-content p:has(> strong:only-child),
+html[data-rails-controller-name="budgets"] #voting-rules p:has(> strong:only-child) {
   display: none;
 }
 
