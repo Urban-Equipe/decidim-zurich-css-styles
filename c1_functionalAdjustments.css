@@ -73,6 +73,17 @@ label.form__wrapper-checkbox-label:has(input#public_participation)
   display: none;
 }
 
+/* Hide taxonomy filters whose only option is "Alle". /meetings renders one
+   "Prozesskategorien" filter per component, and most of them are empty. */
+.filter-container:has(> [id^="trigger-menu-taxonomy-"]):not(:has([data-children-checkbox])) {
+  display: none;
+}
+
+/* Hide the "Partizipativer Raum" filter on /meetings */
+.filter-container:has(> #trigger-menu-space_type) {
+  display: none;
+}
+
 /* Hide participatory space references*/
 .participatory-space__block-reference {
   display: none;
