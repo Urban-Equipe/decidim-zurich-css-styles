@@ -299,16 +299,6 @@ h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5,
   font-weight: var(--stzh-font-weight-heavy)!important;
 }
 
-/* Page titles (mobile): hyphenate long German words instead of clipping them */
-@media (max-width: 767px) {
-  .layout-main__heading > :is(h1, h2) {
-    min-width: 0;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-  }
-}
-
 /*Reset content block & editor headings*/
 :is(.editor-content, .content-block__description) :is(h1, h2, h3, h4, h5) {
   color: var(--stzh-heading-color);
