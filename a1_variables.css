@@ -21,10 +21,10 @@
    Import from official STZH design system (@oiz/stzh-components)
    ========================================================================== */
 
-@import url("https://cdn.jsdelivr.net/npm/@oiz/stzh-components@latest/dist/stzh-components/stzh-components.css");
+@import url("https://cdn.jsdelivr.net/npm/@oiz/stzh-components@5.2.0/dist/stzh-components/stzh-components.css");
 
 /* Optional: Fonts (if not already loaded by Decidim)
-@import url("https://cdn.jsdelivr.net/npm/@oiz/stzh-components@latest/dist/stzh-components/assets/fonts.css");
+@import url("https://cdn.jsdelivr.net/npm/@oiz/stzh-components@5.2.0/dist/stzh-components/assets/fonts.css");
 */
 
 

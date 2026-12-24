@@ -13,7 +13,7 @@ The sections **Design system (sources and deviations)** and **Breakpoints and ho
 ### Sources
 
 - **Reference:** [designsystem.stadt-zuerich.ch](https://designsystem.stadt-zuerich.ch/current/)
-- **Package:** `@oiz/stzh-components` (via [jsDelivr CDN](https://cdn.jsdelivr.net/npm/@oiz/stzh-components@latest/))
+- **Package:** `@oiz/stzh-components` (via [jsDelivr CDN](https://cdn.jsdelivr.net/npm/@oiz/stzh-components@5.2.0/)), pinned to **5.2.0** in `a1_variables.css`. To upgrade, change the version there and test before pasting.
 - **Import chain:** `a1_variables.css` imports `stzh-components.css`; `b1_reskin_updated.css` loads after A1 and applies the reskin (see **File organization** for all sheets).
 
 ### Breakpoints

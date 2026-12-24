@@ -72,14 +72,14 @@
   font-style: var(--stzh-font-style-medium);
   font-size: var(--stzh-font-curve-p1-default-font-size, var(--stzh-font-milli-font-size));
   line-height: var(--stzh-font-curve-p1-default-text-line-height, var(--stzh-font-milli-text-line-height));
-  letter-spacing: var(--stzh-font-curve-p1-default-text-letter-spacing);
+  letter-spacing: normal;
 }
 
 @media (min-width: 1024px) {
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message {
     font-size: var(--stzh-font-curve-p1-medium-font-size, var(--stzh-font-centi-font-size));
     line-height: var(--stzh-font-curve-p1-medium-text-line-height, var(--stzh-font-centi-text-line-height));
-    letter-spacing: var(--stzh-font-curve-p1-medium-text-letter-spacing);
+    letter-spacing: normal;
   }
 }
 
@@ -103,14 +103,14 @@
   font-style: var(--stzh-font-style-heavy);
   font-size: var(--stzh-font-curve-h2-default-font-size, var(--stzh-font-hecto-font-size));
   line-height: var(--stzh-font-curve-h2-default-heading-line-height, var(--stzh-font-hecto-heading-line-height, 1.2));
-  letter-spacing: var(--stzh-font-curve-h2-default-heading-letter-spacing);
+  letter-spacing: var(--stzh-font-hecto-text-letter-spacing);
 }
 
 @media (min-width: 900px) {
   .flash[data-announcement]:has(.editor-content-videoEmbed) .flash__message h2 {
     font-size: var(--stzh-font-curve-h2-medium-font-size, var(--stzh-font-kilo-font-size));
     line-height: var(--stzh-font-curve-h2-medium-heading-line-height, var(--stzh-font-kilo-heading-line-height, 1.2));
-    letter-spacing: var(--stzh-font-curve-h2-medium-heading-letter-spacing);
+    letter-spacing: var(--stzh-font-kilo-text-letter-spacing);
   }
 }
 
